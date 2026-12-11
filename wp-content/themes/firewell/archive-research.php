@@ -40,14 +40,14 @@ get_header(); ?>
 				
 				if ( count( $terms ) ) {
 					$current = is_post_type_archive( 'research' ) ? ' class="current-menu-item"' : '';
-					$out = sprintf( '<li%s><a href="%s">All Research</a></li>', $current, $archive_link );
+					$out = sprintf( '<li%s><a href="%s">' . esc_html__( 'All Research', 'firewell' ) . '</a></li>', $current, $archive_link );
 					
 					foreach( $terms as $term ) {
 						$current = $term->slug == $current_term ? ' class="current-menu-item"' : '';
 						$out .= sprintf( '<li%s><a href="%s">%s</a></li>', $current, get_term_link( $term, $tax ), $term->name );
 					}
 				  	
-					printf( '<div class="filter-by"><span>Filter By:</span><ul>%s</ul></div>', $out );
+					printf( '<div class="filter-by"><span>' . esc_html__( 'Filter by:', 'firewell' ) . '</span><ul>%s</ul></div>', $out );
 				}
 								
 				?>

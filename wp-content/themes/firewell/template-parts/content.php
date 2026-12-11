@@ -24,6 +24,27 @@
 		?>
 		<div class="entry-meta">
 			<?php firewell_posted_on(); ?>
+
+			<?php 
+
+			/* translators: used between list items, there is a space after the comma */
+		$categories_list = get_the_category_list( esc_html__( ', ', 'firewell' ) );
+		if ( $categories_list && firewell_categorized_blog() ) {
+			printf( '<span class="cat-links">' . esc_html__( '%1$s', 'firewell' ) . '</span>', $categories_list ); // WPCS: XSS OK.
+		}
+
+			?>
+
+			<?php 
+
+			/* translators: used between list items, there is a space after the comma */
+		$tags_list = get_the_tag_list( '', esc_html__( ', ', 'firewell' ) );
+		if ( $tags_list ) {
+						printf( '<span class="tags-links">' . esc_html__( '%1$s', 'firewell' ) . '</span>', $tags_list ); // WPCS: XSS OK.
+		}
+
+			?>
+
 		</div><!-- .entry-meta -->
 		<?php
 		
@@ -45,7 +66,7 @@
 			
 			$event_link = get_post_meta( get_the_ID(), 'event_link', true );
 			if( $event_link ) {
-				printf( '<p><a href="%s" class="event-details">Event Details</a></p>', $event_link );
+				printf( '<p><a href="%s" class="event-details">' . esc_html__( 'Event Details', 'firewell' ) . '</a></p>', $event_link );
 			}
 		}
 		else {
@@ -70,7 +91,8 @@
 	$share = addtoany_share_icons();
 	
 	if( is_single() )
-		printf( '<div class="posts-footer"><a href="%s">View All News & Upcoming Events</a>%s</div>', $archive_link, $share );
+		printf( '<div class="posts-footer"><a href="%s">%s</a>%s</div>', 
+        $archive_link, __( 'View All News & Upcoming Events', 'firewell' ), $share );
 	?>
 
 	<footer class="entry-footer">

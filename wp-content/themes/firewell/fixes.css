@@ -1,0 +1,54 @@
+.before-header a.profile-link {
+    color: #fbae17;
+}
+.before-header div:has(a.profile-link) a {
+    margin-left: 0.5em;
+}
+
+.before-header .hello {
+    color: #a9b0b7;
+    font-weight: 700;
+}
+
+body:not(.logged-in) .before-header aside:has(.hello) {
+    display: none;
+}
+
+.before-header .hello {
+    display: none;
+}
+
+@media screen and (min-width: 32em) {
+    .logged-in .before-header .hello {
+        display: inline;
+    }
+}
+
+.before-header .login-logout a {
+    font-size: 80%;
+    font-weight: 700;
+}
+
+a.profile-link {
+    color: #fbae17;
+}
+
+a.profile-link:before {
+    background-image: url(/wp-content/themes/firewell/assets/images/user-icon.svg);
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: 1em;
+    width: 1em;
+    height: 1em;
+    padding-left: 1.25em;
+    content: "";
+    display: inline-block;
+}
+
+a.profile-link:hover {
+    color: #e0851b;
+}
+
+a.profile-link:hover:before {
+    background-image: url(/wp-content/themes/firewell/assets/images/user-icon-hover.svg);
+}

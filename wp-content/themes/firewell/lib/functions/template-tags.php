@@ -57,6 +57,7 @@ function get_event_date() {
 	
 	$end   = get_post_meta( $post_id, 'event_end_date', true );
  	$format = 'Ymd';
+    $date_format = get_option('date_format');
 	$date = '';
 	
 	if( $start && $end ) {
@@ -64,10 +65,11 @@ function get_event_date() {
 		$end = DateTime::createFromFormat( $format, $end );
 		
 		if( $start != $end ) {
-			$date = sprintf( '%s - %s', $start->format('F d, Y'), $end->format('F d, Y') );
+			$date = sprintf( '%s - %s', date_i18n( get_option( 'date_format' ), $start->getTimestamp() ), 
+            date_i18n( get_option( 'date_format' ), $end->getTimestamp() ) );
 		}
 		else {
-			$date = $start->format('F d, Y');
+			$date = date_i18n( get_option( 'date_format' ), $start->getTimestamp() );
 		}
 	}
 	
@@ -276,3 +278,14 @@ function firewell_get_post_image_uri( $size = 'thumbnail' ) {
 
 	return $media_url;
 }
+
+
+
+function translate_date_format($format) {
+    if (function_exists('get_the_date')) {
+        icl_register_string('Formats', 'Date Format', $format);
+        $format = icl_translate('Formats', 'Date Format', $format);
+    }
+    return $format;
+}
+add_filter('option_date_format', 'translate_date_format');

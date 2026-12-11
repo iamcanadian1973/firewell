@@ -1,13 +1,18 @@
 <?php
 
 /**
-* Page Builder Class
-* @version 1.0.0
-* @author  Kyle Rumble
-*
-*/
-class KR_Page_Builder {
-		
+ * Page Builder Class
+ * @version 1.0.0
+ * @author  Kyle Rumble
+ *
+ */
+class KR_Page_Builder
+{
+
+
+
+	public $section_classes = array();
+
 	/**
 	 * Plugin directory path.
 	 *
@@ -16,7 +21,7 @@ class KR_Page_Builder {
 	 * @var    string
 	 */
 	public $dir_path = '';
-	
+
 	/**
 	 * Plugin directory URI.
 	 *
@@ -25,7 +30,7 @@ class KR_Page_Builder {
 	 * @var    string
 	 */
 	public $dir_uri = '';
-	
+
 	/**
 	 * Plugin includes directory path.
 	 *
@@ -34,7 +39,7 @@ class KR_Page_Builder {
 	 * @var    string
 	 */
 	public $inc_dir = '';
-	
+
 	/**
 	 * Plugin layouts directory path.
 	 *
@@ -43,7 +48,7 @@ class KR_Page_Builder {
 	 * @var    string
 	 */
 	public $layouts_dir = '';
-	
+
 	/**
 	 * Plugin partials directory path.
 	 *
@@ -52,28 +57,28 @@ class KR_Page_Builder {
 	 * @var    string
 	 */
 	public $partials_dir = '';
-	
+
 	/*
 	 * Group counter - used for opening and auto closing groups
 	 */
 	public $group_counter = 0;
-	
+
 	/*
 	 * Section counter - used for determining even/odd
 	 */
 	public $section_counter = 0;
-	
+
 	/*
 	 * Section ID
 	 */
 	public $section_id = '';
-	
+
 	/*
 	 * Section Attributes
 	 */
 	public $section_attributes = array();
-	
-	
+
+
 	/**
 	 * Returns the instance.
 	 *
@@ -81,20 +86,21 @@ class KR_Page_Builder {
 	 * @access public
 	 * @return object
 	 */
-	public static function get_instance() {
-	
+	public static function get_instance()
+	{
+
 		static $instance = null;
-	
-		if ( is_null( $instance ) ) {
+
+		if (is_null($instance)) {
 			$instance = new KR_Page_Builder;
 			$instance->setup();
 			$instance->includes();
 		}
-	
+
 		return $instance;
 	}
-		
-		/**
+
+	/**
 	 * Constructor method.
 	 *
 	 * @since  1.0.0
@@ -110,7 +116,8 @@ class KR_Page_Builder {
 	 * @access public
 	 * @return void
 	 */
-	public function __toString() {
+	public function __toString()
+	{
 		return 'kr_page_builder';
 	}
 
@@ -121,8 +128,9 @@ class KR_Page_Builder {
 	 * @access public
 	 * @return void
 	 */
-	public function __clone() {
-		_doing_it_wrong( __FUNCTION__, esc_html__( 'Whoah, partner!', 'kr_page_builder' ), '1.0.0' );
+	public function __clone()
+	{
+		_doing_it_wrong(__FUNCTION__, esc_html__('Whoah, partner!', 'kr_page_builder'), '1.0.0');
 	}
 
 	/**
@@ -132,8 +140,9 @@ class KR_Page_Builder {
 	 * @access public
 	 * @return void
 	 */
-	public function __wakeup() {
-		_doing_it_wrong( __FUNCTION__, esc_html__( 'Whoah, partner!', 'kr_page_builder' ), '1.0.0' );
+	public function __wakeup()
+	{
+		_doing_it_wrong(__FUNCTION__, esc_html__('Whoah, partner!', 'kr_page_builder'), '1.0.0');
 	}
 
 	/**
@@ -143,9 +152,10 @@ class KR_Page_Builder {
 	 * @access public
 	 * @return null
 	 */
-	public function __call( $method = '', $args = array() ) {
-		_doing_it_wrong( "KR_Page_Builder::{$method}", esc_html__( 'Method does not exist.', 'kr_page_builder' ), '1.0.0' );
-		unset( $method, $args );
+	public function __call($method = '', $args = array())
+	{
+		_doing_it_wrong("KR_Page_Builder::{$method}", esc_html__('Method does not exist.', 'kr_page_builder'), '1.0.0');
+		unset($method, $args);
 		return null;
 	}
 
@@ -156,16 +166,17 @@ class KR_Page_Builder {
 	 * @access public
 	 * @return void
 	 */
-	private function setup() {
+	private function setup()
+	{
 
 		// Main plugin directory path and URI.
-		$this->dir_path = trailingslashit( plugin_dir_path( __FILE__ ) );
-		$this->dir_uri  = trailingslashit( plugin_dir_url(  __FILE__ ) );
+		$this->dir_path = trailingslashit(plugin_dir_path(__FILE__));
+		$this->dir_uri  = trailingslashit(plugin_dir_url(__FILE__));
 
 		// Plugin directory paths.
-		$this->inc_dir       = trailingslashit( $this->dir_path . 'inc' );
-		$this->layouts_dir       = trailingslashit( $this->dir_path . 'layouts' );
-		$this->partials_dir       = trailingslashit( $this->dir_path . 'partials' );
+		$this->inc_dir       = trailingslashit($this->dir_path . 'inc');
+		$this->layouts_dir       = trailingslashit($this->dir_path . 'layouts');
+		$this->partials_dir       = trailingslashit($this->dir_path . 'partials');
 	}
 
 	/**
@@ -175,26 +186,26 @@ class KR_Page_Builder {
 	 * @access public
 	 * @return void
 	 */
-	private function includes() {
+	private function includes()
+	{
 
-		if( !is_admin() ) {
+		if (!is_admin()) {
 			// Load includes files.
-			require_once( $this->inc_dir . 'functions.php'  );
-			require_once( $this->inc_dir . 'structure.php'  );
+			require_once($this->inc_dir . 'functions.php');
+			require_once($this->inc_dir . 'structure.php');
 			// these files need to be loaded last
-			require_once( $this->inc_dir . 'actions.php'    );
-			require_once( $this->inc_dir . 'filters.php'    );
+			require_once($this->inc_dir . 'actions.php');
+			require_once($this->inc_dir . 'filters.php');
 
-			
+
 			// Load partials directory. Must get loaded before layouts
-			require_once( $this->partials_dir . 'index.php'    );
-			
+			require_once($this->partials_dir . 'index.php');
+
 			// Load layout directory.
-			require_once( $this->layouts_dir . 'index.php'    );
+			require_once($this->layouts_dir . 'index.php');
 		}
-				
 	}
-	
+
 	/**
 	 * Sets global attributes for section targeting
 	 *
@@ -202,14 +213,13 @@ class KR_Page_Builder {
 	 * @access public
 	 * @return void
 	 */
-	public function set_attributes( $attributes ) {
-		
-		$this->section_id = $id = $attributes['id'];
-		$this->section_classes = $classes = explode( ' ', $attributes['class'] );
-		$this->section_attributes = array( 'id' => $id, 'classes' => $classes );
-	}
-	
+	public function set_attributes($attributes)
+	{
 
+		$this->section_id = $id = $attributes['id'];
+		$this->section_classes = $classes = explode(' ', $attributes['class']);
+		$this->section_attributes = array('id' => $id, 'classes' => $classes);
+	}
 }
 
 
@@ -222,7 +232,8 @@ class KR_Page_Builder {
  * @access public
  * @return object
  */
-function kr_page_builder_plugin() {
+function kr_page_builder_plugin()
+{
 	return KR_Page_Builder::get_instance();
 }
 

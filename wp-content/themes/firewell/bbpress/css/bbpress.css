@@ -29,7 +29,7 @@
 
 #bbpress-forums div.odd,
 #bbpress-forums ul.odd {
-	
+
 }
 
 
@@ -188,7 +188,6 @@ li.bbp-header div.bbp-reply-content span#favorite-toggle {
 #bbpress-forums div.bbp-reply-title h3 {
 	background: none;
 	border: none;
-
  	line-height: 1em;
  	margin: 8px 0;
 	padding: 0;
@@ -200,7 +199,7 @@ li.bbp-header div.bbp-reply-content span#favorite-toggle {
 #bbpress-forums div.bbp-reply-author {
 	float: left;
 	text-align: left;
-	width: 20%;
+	width: 230px;
 }
 
 #bbpress-forums div.bbp-forum-author img.avatar,
@@ -209,7 +208,7 @@ li.bbp-header div.bbp-reply-content span#favorite-toggle {
 	border: none;
 	max-width: 30px;
 	padding: 0;
-	margin: 12px auto 0 auto;
+	margin: 0.5em 0.5em 0.5em 0;
 	float: left;
 	display: inline-block;
 	vertical-align: top;
@@ -222,7 +221,7 @@ li.bbp-header div.bbp-reply-content span#favorite-toggle {
 #bbpress-forums div.bbp-forum-author a.bbp-author-name,
 #bbpress-forums div.bbp-topic-author a.bbp-author-name,
 #bbpress-forums div.bbp-reply-author a.bbp-author-name {
-	margin: 0 12px;
+	margin: 0;
 	word-break: break-word;
 	display: inline-block;
 }
@@ -268,7 +267,7 @@ li.bbp-header div.bbp-reply-content span#favorite-toggle {
 #bbpress-forums li.bbp-footer .bbp-topic-content,
 #bbpress-forums li.bbp-header .bbp-reply-content,
 #bbpress-forums li.bbp-footer .bbp-reply-content {
-	margin-left: 140px;
+	margin-left: 0;
 	padding: 0;
 	text-align: left;
 }
@@ -290,7 +289,7 @@ div.bbp-reply-header {
 }
 
 span.bbp-author-ip {
-	
+
 }
 
 /* =Topic and reply content
@@ -495,19 +494,25 @@ div.bbp-topic-tags {
 }
 
 
-	#bbpress-forums #bbp-search-form .hidden {
-		height: 0;
-		width: 0;
-		overflow: hidden;
-		position: absolute;
-		background: none;
-		left: -999em;
-	}
+#bbpress-forums #bbp-search-form .hidden {
+	height: 0;
+	width: 0;
+	overflow: hidden;
+	position: absolute;
+	background: none;
+	left: -999em;
+}
 
-	#bbpress-forums #bbp-search-form #bbp_search {
-		display: inline-block;
-		width: calc(100% - 6em);
-	}
+#bbpress-forums #bbp-search-form #bbp_search {
+	display: inline-block;
+	width: calc(100% - 6em);
+}
+
+
+:lang(fr) #bbpress-forums #bbp-search-form #bbp_search {
+	display: inline-block;
+	width: calc(100% - 8.5em);
+}
 
 #bbpress-forums div.bbp-search-form {
 
@@ -959,7 +964,7 @@ div.bbp-template-notice a {
 .bbp-topics ul.super-sticky,
 .bbp-topics ul.sticky,
 .bbp-forum-content ul.sticky {
-	
+
 
 }
 
@@ -969,7 +974,7 @@ div.bbp-template-notice a {
 #bbpress-forums .bbp-topic-content ul.bbp-topic-revision-log,
 #bbpress-forums .bbp-reply-content ul.bbp-topic-revision-log,
 #bbpress-forums .bbp-reply-content ul.bbp-reply-revision-log {
-	border-top: 1px dotted #ddd;
+	border-top: 4px solid #F0F1F2;
 	width: 100%;
 	margin: 0;
 	padding: 8px 0 0 0;
@@ -1018,7 +1023,7 @@ div.bbp-template-notice a {
 }
 
 .bbp-login-form .bbp-submit-wrapper {
-	
+
 }
 
 .bbp-login-form .bbp-login-links {
@@ -1180,7 +1185,7 @@ body.my-account #bbpress-forums {
 -------------------------------------------------------------- */
 
 #bbpress-forums div.row-actions {
-	
+
 	visibility: hidden;
 }
 
@@ -1204,7 +1209,7 @@ body.my-account #bbpress-forums {
 	}
 	div.bbp-search-form input,
 	div.bbp-search-form button {
-		
+
 
 	}
 	li.bbp-forum-info,
@@ -1227,7 +1232,7 @@ body.my-account #bbpress-forums {
 	}
 	#bbpress-forums .bbp-forums-list li {
 		display: block;
-		
+
 	}
 	#bbpress-forums .bbp-body div.bbp-reply-author {
 		margin: 0 10px 1em 0;
@@ -1251,7 +1256,7 @@ body.my-account #bbpress-forums {
 		height: auto;
 	}
 	#bbpress-forums div.bbp-reply-author .bbp-author-role {
-		
+
 		font-style: normal;
 	}
 	#bbpress-forums .bbp-body div.bbp-reply-content {
@@ -1285,7 +1290,7 @@ body.my-account #bbpress-forums {
 	#bbpress-forums li.bbp-body li.bbp-forum-info,
 	#bbpress-forums li.bbp-header li.bbp-topic-title,
 	#bbpress-forums li.bbp-body li.bbp-topic-title {
-		
+
 	}
 	#bbpress-forums li.bbp-header li.bbp-forum-info,
 	#bbpress-forums li.bbp-header li.bbp-topic-title {
@@ -1318,7 +1323,7 @@ body.my-account #bbpress-forums {
 	}
 	#bbpress-forums li.bbp-header,
 	#bbpress-forums li.bbp-footer {
-		
+
 	}
 	#bbpress-forums li.bbp-header div.bbp-reply-author {
 		text-align: left;
@@ -1405,4 +1410,21 @@ body.my-account #bbpress-forums {
 
 .bbp-no-topic .bbp-template-notice {
 	display: none;
+}
+
+
+.bbp-header .bbp-reply-author, .bbp-footer .bbp-reply-author {
+	display: none;
+}
+
+.bbp-footer {
+	min-height: 1.5em;
+}
+
+.bbp-footer .bbp-reply-content {
+	display: none;
+}
+
+a.bbp-author-avatar {
+	display: block;
 }

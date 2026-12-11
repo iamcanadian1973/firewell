@@ -50,7 +50,7 @@ get_header(); ?>
 						
 						if( $pdf ) {
 							$pdf = wp_get_attachment_url( $pdf );
-							printf( '<p><a href="%s" class="btn" target="_blank">%s</a></p>', $pdf, 'Download TEAM Feedback' );
+							printf( '<p><a href="%s" class="btn" target="_blank">%s</a></p>', $pdf, esc_html__( 'Download TEAM Feedback', 'firewell' ) );
 						}
 						
 						// Tags
@@ -60,7 +60,7 @@ get_header(); ?>
 						}
 		
 						// View all
-						printf( '<div class="view-all"><a href="%s">View all Videos</a></div>', get_post_type_archive_link( 'video' ) );
+						printf( '<div class="view-all"><a href="%s">' . esc_html__( 'View All Videos', 'firewell' ) . '</a></div>', get_post_type_archive_link( 'video' ) );
 					?>
 										
 					</div><!-- .entry-content -->

@@ -256,9 +256,17 @@ function ssm_gallery_style( $css ) {
 
 // Should this be wrapped in a function for better organization?
 
-$homepage = get_page_by_title( 'Home' );
+$homepage = get_posts( array(
+    'post_type'              => 'page',
+    'title'                  => 'Home',
+    'posts_per_page'         => 1,
+    'no_found_rows'          => true,
+    'update_post_meta_cache' => false,
+    'update_post_term_cache' => false,
+) );
 
 if ( $homepage ) {
+    $homepage = $homepage[0];
     update_option( 'page_on_front', $homepage->ID );
     update_option( 'show_on_front', 'page' );
 }

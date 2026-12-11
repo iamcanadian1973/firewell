@@ -19,6 +19,8 @@ function layout_recent_posts() {
  
  function firewell_recent_posts( $post_type, $number_of_posts ) {
 	
+    $news_title = __( 'News', 'firewell-recent-posts' );
+    $events_title = __( 'Events', 'firewell-recent-posts' );
 	
 	// arguments, adjust as needed
 	$args = array(
@@ -33,7 +35,7 @@ function layout_recent_posts() {
 		echo '<div class="column">';
 		$link = get_category_link(1);
 		$news_args = wp_parse_args( array( 'cat' => 1 ), $args );
-		_firewell_recent_posts( $news_args, $number_of_posts, 'News', $link );
+		_firewell_recent_posts( $news_args, $number_of_posts, $news_title, $link );
 		echo '</div>';
 		
 		echo '<div class="column">';
@@ -54,7 +56,7 @@ function layout_recent_posts() {
 							 'meta_key' => 'event_start_date' );
 		
 		$events_args = wp_parse_args( $event_args, $args );
-		_firewell_recent_posts( $events_args, $number_of_posts, 'Events', $link );
+		_firewell_recent_posts( $events_args, $number_of_posts, $events_title, $link );
 		echo '</div>';
 		
 		echo '</div>';

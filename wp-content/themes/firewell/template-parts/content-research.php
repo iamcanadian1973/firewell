@@ -39,7 +39,7 @@
 	<?php
 		$thumbnail = sprintf( '<a href="%s">%s</a>', get_permalink(), get_the_post_thumbnail( get_the_ID(), 'medium', '' ) );
 		$excerpt = firewell_excerpt( false, false );
-		$more_link = sprintf( '<a href="%s" class="btn">read more</a>', get_permalink() );
+		$more_link = sprintf( '<a href="%s" class="btn">' . esc_html__( 'Read More', 'firewell' ) . '</a>', get_permalink() );
 			
 		$pdf = get_post_meta( get_the_ID(), 'pdf', true );
 			
@@ -77,7 +77,7 @@
 					
 				if( $pdf ) {
 					$pdf = wp_get_attachment_url( $pdf );
-					$pdf = sprintf( '<a href="%s" class="btn" target="_blank">Download PDF</a>', $pdf );
+					$pdf = sprintf( '<a href="%s" class="btn" target="_blank">' . esc_html__( 'Download PDF', 'firewell' ) . '</a>', $pdf );
 				}
 					
 				if ( $tags ) {
@@ -101,7 +101,7 @@
 	$share = addtoany_share_icons();
 	
 	if( is_single() )
-		printf( '<div class="research-footer"><a href="%s">View All Findings</a>%s</div>', $archive_link, $share );
+		printf( '<div class="research-footer"><a href="%s">' . esc_html__( 'View All Findings', 'firewell' ) . '</a>%s</div>', $archive_link, $share );
 	?>
 
 	<?php if ( get_edit_post_link() ) : ?>

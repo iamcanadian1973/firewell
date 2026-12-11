@@ -23,15 +23,28 @@
 		<?php elseif ( is_search() ) : ?>
 
 			<p><?php esc_html_e( 'Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'firewell' ); ?></p>
-			<?php
-				//get_search_form();
 
-		else : ?>
+				<form role="search" method="get" class="page-search-form" action="<?php echo home_url( '/' ); ?>">
+            		<label>
+		                <span class="screen-reader-text"><?php esc_html_e( 'Search for:', 'firewell' ); ?></span>
+		                <input type="search" class="search-field" placeholder="<?php esc_html_e( 'Search...', 'firewell' ); ?>" value="" name="s" title="<?php esc_html_e( 'Search for:', 'firewell' ); ?>" />
+            		</label>
+            		<input type="submit" class="search-submit" value="<?php esc_html_e( 'Search', 'firewell' ); ?>" />
+        		</form>
+
+			<?php else : ?>
 
 			<p><?php esc_html_e( 'It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help.', 'firewell' ); ?></p>
-			<?php
-				//get_search_form();
 
-		endif; ?>
+			<form role="search" method="get" class="page-search-form" action="<?php echo home_url( '/' ); ?>">
+            		<label>
+		                <span class="screen-reader-text"><?php esc_html_e( 'Search for:', 'firewell' ); ?></span>
+		                <input type="search" class="search-field" placeholder="<?php esc_html_e( 'Search...', 'firewell' ); ?>" value="" name="s" title="<?php esc_html_e( 'Search for:', 'firewell' ); ?>" />
+            		</label>
+            		<input type="submit" class="search-submit" value="<?php esc_html_e( 'Search', 'firewell' ); ?>" />
+        		</form>
+
+
+			<?php endif; ?>
 	</div><!-- .page-content -->
 </section><!-- .no-results -->

@@ -1,0 +1,46 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "editor.bracketPairColorization.enabled": true,
+
+    "intelephense.files.exclude": [
+      "**/.git/**",
+      "**/.svn/**",
+      "**/.hg/**",
+      "**/CVS/**",
+      "**/.DS_Store/**",
+      "**/node_modules/**",
+      "**/bower_components/**",
+      "**/vendor/**/{Tests,tests}/**",
+      "**/.history/**",
+      "**/vendor/**/vendor/**",
+      "**/mu-plugins/**",
+      "**/smush-webp/**",
+      "**/advanced-cache.php"
+    ],
+
+    "files.exclude": {
+      "**/build": true,
+      "**/node_modules": true,
+      "**/advanced-cache.php": true,
+      "**/smush-webp/**": true,
+      "**/themes/twenty**": true,
+      "upgrade-temp-backup": true,
+      "package-lock.json": true
+    },
+
+    "search.exclude": {
+      "**/build": true,
+      "**/node_modules": true
+    },
+
+    "files.watcherExclude": {
+      "**/build/**": true,
+      "**/node_modules/**": true
+    }
+  }
+}

@@ -49,9 +49,8 @@ function addtoany_share_icons() {
 function share_icons() {
 
  	ob_start();
-
 	?>
-	<div class="sharebar"><ul><li class="mail" ><a href="mailto:?subject=Firewell:%20<?php the_title(); ?>&body=I%20thought%20you%20might%20be%20interested%20in%20this%3A%0A%0A<?php the_permalink(); ?>">Email</a></li> <li class="twitter" ><a href="http://twitter.com/share?text=Firewell:%20<?php the_title(); ?>&url=<?php echo get_permalink(get_the_ID()); ?>" target="_blank" >Tweet</a></li> <li class="facebook" ><a href="http://www.facebook.com/sharer.php?u=<?php the_permalink();?>&t=<?php the_title(); ?>" target="_blank">Share</a></li></ul></div>
+	<div class="sharebar"><ul><li class="mail" ><a href="mailto:?subject=FIREWELL:%20<?php the_title(); ?>&body=<?php esc_attr( _e( 'I thought you might be interested in this', 'firewell' ) );?>%3A%0A%0A<?php the_permalink(); ?>"><?php _e( 'Email', 'firewell' );?></a></li> <li class="twitter" ><a href="http://twitter.com/share?text=FIREWELL:%20<?php the_title(); ?>&url=<?php echo get_permalink(get_the_ID()); ?>&via=FirewellHealth" target="_blank" ><?php _e( 'Tweet', 'firewell' );?></a></li> <li class="facebook" ><a href="http://www.facebook.com/sharer.php?u=<?php the_permalink();?>&t=<?php the_title(); ?>" target="_blank"><?php _e( 'Share', 'firewell' );?></a></li></ul></div>
 	<?php
 	/* PERFORM COMLEX QUERY, ECHO RESULTS, ETC. */
    $share = ob_get_contents();

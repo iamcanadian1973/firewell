@@ -61,7 +61,7 @@ get_header(); ?>
 				
 				if ( count( $terms ) ) {
 					$current = is_post_type_archive( 'video' ) ? ' class="current-menu-item"' : '';
-					$out = sprintf( '<li%s><a href="%s">All Videos</a></li>', $current, $archive_link );
+					$out = sprintf( '<li%s><a href="%s">' . esc_html__( 'All Videos', 'firewell' ) . '</a></li>', $current, $archive_link );
 					
 					foreach( $terms as $term ) {
 						$current = $term->slug == $current_term ? ' class="current-menu-item"' : '';

@@ -277,7 +277,7 @@ function firewell_excerpt( $more = '<span class="meta-nav">&#8230;</span>', $sho
 	
 	                    
    	if( $show_read_more ) {
-		$out =  wpautop( sprintf( '%s <a href="%s">Read More</a>', $excerpt, get_permalink() ) );
+		$out =  wpautop( sprintf( '%s <a href="%s">' . esc_html__( 'Read More', 'firewell' ) . '</a>', $excerpt, get_permalink() ) );
 	}	
 	else {
 		$out =  wpautop( $excerpt );

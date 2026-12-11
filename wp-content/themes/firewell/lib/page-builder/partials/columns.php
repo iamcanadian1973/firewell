@@ -8,7 +8,8 @@ function get_content_columns() {
 	
 	$columns = '';
 	
-	$column_count =  count( get_sub_field('columns') );
+	$columns_data = get_sub_field('columns');
+	$column_count = is_array($columns_data) ? count($columns_data) : 0;
 	
 	$current_column = 0;
 	

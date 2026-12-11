@@ -1,0 +1,100 @@
+/* CSS Document */
+
+
+#login h1 a, .login h1 a {
+	width: 300px;
+	background-size: auto;
+    padding-bottom: 30px;
+}
+
+body {
+    background: #0B212F;
+    min-width: 0;
+    color: #444;
+    font-family: "open sans", arial, sans-serif!important;
+    font-size: 1em;
+}
+
+.login #backtoblog a, .login #nav a {
+    text-decoration: none;
+    color: #fff;
+}
+
+.login #backtoblog a:hover, .login #backtoblog a:focus, .login #nav a:hover, .login #nav a:focus {
+    color: #FBAE17;
+}
+
+.wp-core-ui .button-primary {
+    border: none;
+	background: #D63C2A;
+	font-size: 1em;
+	font-weight: 700;
+	color: #fff;
+	cursor: pointer; /* Improves usability and consistency of cursor style between image-type 'input' and others */
+	-webkit-appearance: button; /* Corrects inability to style clickable 'input' types in iOS */
+	padding: 0.5em 1em;
+	border-radius: 3px;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    color: #fff;
+    text-decoration: none;
+    text-shadow: none;
+}
+
+.wp-core-ui .button-group.button-large .button, .wp-core-ui .button.button-large {
+	padding: 0.5em 1em;
+	height: auto!important;
+}
+
+.wp-core-ui .button-primary:hover, .wp-core-ui .button-primary:focus {
+	background: #891B10;
+}
+
+.login form {
+    margin-top: 20px;
+    margin-left: 0;
+    padding: 26px 24px 46px;
+    background: #F0F1F2;
+    border-radius: 5px;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+}
+
+
+.login-action-lostpassword input.button.button-primary.button-large, .login-action-login input.button.button-primary.button-large {
+	width: 100%;
+}
+
+.login-action-login p.forgetmenot {
+	margin-bottom: 1.25em!important;
+}
+
+.login label {
+	font-weight: bold;
+}
+
+.login label input {
+	font-weight: normal;
+}
+
+
+.login form .input, .login input[type=text] {
+	margin-top: 0.5em;
+}
+
+.login p.message, .login #login_error {
+	position: relative;
+}
+
+.login p.message:after, .login div#login_error:after {
+	content: '';
+	display: block;
+	position: absolute;
+	width: 0;
+	height: 0;
+	border-style: solid;
+	border-width: 10px 10px 0 10px;
+	border-color: #ffffff transparent transparent transparent;
+	bottom: -10px;
+	left: calc(50% - 20px);
+}
